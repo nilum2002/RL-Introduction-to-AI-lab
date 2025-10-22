@@ -143,7 +143,19 @@ def q_learning(env, num_episodes=2000, max_steps_per_episode=200, alpha=0.1, gam
 
 
 # environment 
- 
+env = gym.make("Taxi-v3")
+env.reset()
+
+num_episodes = 2000
+alpha = 0.4          # learning rate
+gamma = 0.99         # discount factor
+epsilon = 1.0        # start exploration
+min_epsilon = 0.01
+epsilon_decay = 0.995
+
+q_table, rewards, steps = q_learning(env,num_episodes=num_episodes,alpha=alpha,gamma=gamma,epsilon=epsilon,min_epsilon=min_epsilon,epsilon_decay=epsilon_decay,seed=42)
+
+
 #plot learning curve 
 plot_learning_curve(rewards, window=100, title="Taxi-v3 Q-learning (alpha={}, gamma={})".format(alpha, gamma))
 
